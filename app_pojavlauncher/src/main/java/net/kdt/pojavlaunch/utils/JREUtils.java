@@ -303,8 +303,12 @@ public class JREUtils {
         purgeArg(userArgs, "-XX:ActiveProcessorCount");
 
         //Add automatically generated args
-        userArgs.add("-Xms" + LauncherPreferences.PREF_RAM_ALLOCATION + "M");
-        userArgs.add("-Xmx" + LauncherPreferences.PREF_RAM_ALLOCATION + "M");
+        String ramSetting = LauncherPreferences.DEFAULT_PREF.getString("lightweight_ram", "256");
+        int ramAllocation = Integer.parseInt(ramSetting);
+        userArgs.add("-Xms64M");
+        userArgs.add("-Xmx" + ramAllocation + "M");
+        userArgs.add("-XX:+UseSerialGC");
+        userArgs.add("-XX:MaxHeapFreeRatio=10");
         if(LOCAL_RENDERER != null) userArgs.add("-Dorg.lwjgl.opengl.libname=" + graphicsLib);
 
         // Force LWJGL to use the Freetype library intended for it, instead of using the one
